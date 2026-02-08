@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A gentle understanding for connection, growth, and mutual respect">
+    <title>Consensus ad Idem</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #F8F6F3;
+            --color-card: #FFFFFF;
+            --color-text: #2C2C2C;
+            --color-text-light: #6B6B6B;
+            --color-accent: #D4C5B0;
+            --color-border: #E8E4DE;
+            --color-hover: #C9B89A;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #FFFFFF, #F5F5F5, #E8E8E8, #F0F0F0);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Header Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(232, 228, 222, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            font-weight: 400;
+            color: var(--color-text);
+            text-transform: uppercase;
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--color-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text-light);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 50%;
+            background: var(--color-text);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-text);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(240, 240, 240, 0.8) 100%);
+            padding: 8rem 3rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+
+        .hero-icon {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--color-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .hero .subtitle {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            font-weight: 300;
+            letter-spacing: 1px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            max-width: 900px;
+            margin: 5rem auto;
+            padding: 0 3rem;
+            position: relative;
+        }
+
+        .intro-section::before {
+            content: '';
+            position: absolute;
+            left: 3rem;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--color-accent), transparent);
+        }
+
+        .intro-section p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--color-text-light);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+
+        /* Grid Layout for Principles */
+        .grid-container {
+            max-width: 1400px;
+            margin: 5rem auto;
+            padding: 0 3rem 3rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--color-accent);
+            transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover::before {
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            border-color: var(--color-hover);
+        }
+
+        .card-number {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 4rem;
+            font-weight: 200;
+            color: var(--color-border);
+            line-height: 1;
+            transition: all 0.4s ease;
+            z-index: 1;
+        }
+
+        .card:hover .card-number {
+            color: var(--color-accent);
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 3rem 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+            background: var(--color-bg);
+        }
+
+        .card:hover .card-icon {
+            background: var(--color-accent);
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .card-icon-text {
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            color: var(--color-text);
+            line-height: 1.3;
+        }
+
+        .card-description {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--color-text-light);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 1.5rem;
+            padding-left: 0;
+        }
+
+        .card li {
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            font-size: 0.9rem;
+            color: var(--color-text);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .card li:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 6px;
+            height: 6px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover li:before {
+            width: 12px;
+            border-radius: 2px;
+        }
+
+        /* Closing Section */
+        .closing-section {
+            background: var(--color-card);
+            margin: 5rem auto;
+            max-width: 1000px;
+            padding: 5rem 4rem;
+            border: 1px solid var(--color-border);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .closing-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+        }
+
+        .closing-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+        }
+
+        .closing-icon {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--color-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2rem;
+        }
+
+        .closing-section h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            letter-spacing: -0.5px;
+            color: var(--color-text);
+        }
+
+        .closing-section p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--color-text-light);
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .closing-section .final {
+            font-size: 1.15rem;
+            margin-top: 2.5rem;
+            font-style: italic;
+            color: var(--color-text);
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .closing-section .final::before,
+        .closing-section .final::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background: var(--color-accent);
+        }
+
+        .closing-section .final::before {
+            top: 0;
+        }
+
+        .closing-section .final::after {
+            bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-text);
+            color: var(--color-bg);
+            padding: 3rem;
+            text-align: center;
+            margin-top: 5rem;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: var(--color-accent);
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+
+        /* Mobile Navigation Toggle */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--color-text);
+            transition: all 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .grid-container {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem 2rem;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 100%;
+                max-width: 320px;
+                height: calc(100vh - 80px);
+                background: var(--color-card);
+                flex-direction: column;
+                padding: 3rem 2rem;
+                gap: 2rem;
+                align-items: flex-start;
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+                transition: right 0.3s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .nav-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+
+            .hero {
+                padding: 5rem 2rem 4rem;
+            }
+
+            .hero::before,
+            .hero::after {
+                width: 300px;
+                height: 300px;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+                padding: 0 2rem 2rem;
+                gap: 2rem;
+            }
+
+            .intro-section {
+                padding: 0 2rem;
+                margin: 3rem auto;
+            }
+
+            .intro-section::before {
+                left: 2rem;
+            }
+
+            .intro-section p {
+                padding-left: 1.5rem;
+                font-size: 1rem;
+            }
+
+            .closing-section {
+                padding: 3rem 2rem;
+                margin: 3rem 2rem;
+            }
+
+            .card-number {
+                font-size: 3rem;
+                top: 1.5rem;
+                right: 1.5rem;
+            }
+
+            .card-content {
+                padding: 2.5rem 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 1.25rem 1.5rem;
+            }
+
+            .logo {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+
+            .hero {
+                padding: 4rem 1.5rem 3rem;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .grid-container {
+                padding: 0 1.5rem 1.5rem;
+            }
+
+            .intro-section {
+                padding: 0 1.5rem;
+                margin: 2rem auto;
+            }
+
+            .closing-section {
+                padding: 2.5rem 1.5rem;
+                margin: 2rem 1.5rem;
+            }
+
+            .closing-section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .music-player:hover {
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .music-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: var(--color-text);
+        }
+
+        .music-toggle:hover {
+            background: var(--color-hover);
+            transform: scale(1.1);
+        }
+
+        .music-label {
+            font-size: 0.85rem;
+            color: var(--color-text);
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        @media (max-width: 768px) {
+            .music-player {
+                bottom: 1rem;
+                right: 1rem;
+                padding: 0.5rem 1rem;
+            }
+
+            .music-label {
+                font-size: 0.75rem;
+                max-width: 120px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .music-toggle {
+                width: 35px;
+                height: 35px;
+            }
+        }
+
+        /* Entrance animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.15s; }
+        .card:nth-child(3) { animation-delay: 0.2s; }
+        .card:nth-child(4) { animation-delay: 0.25s; }
+        .card:nth-child(5) { animation-delay: 0.3s; }
+        .card:nth-child(6) { animation-delay: 0.35s; }
+        .card:nth-child(7) { animation-delay: 0.4s; }
+        .card:nth-child(8) { animation-delay: 0.45s; }
+        .card:nth-child(9) { animation-delay: 0.5s; }
+        .card:nth-child(10) { animation-delay: 0.55s; }
+        .card:nth-child(11) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Background Music Player -->
+    <div class="music-player">
+        <button id="musicToggle" class="music-toggle" aria-label="Toggle music">
+            <svg class="play-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <svg class="pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                <rect x="6" y="4" width="4" height="16"></rect>
+                <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+        </button>
+        <span class="music-label">Remember That - LANY</span>
+    </div>
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <a href="#intro" class="logo">Agreement</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#intro">Introduction</a></li>
+                <li><a href="#principles">Principles</a></li>
+                <li><a href="#closing">Closing</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-icon">♡</div>
+            <h1>Consensus ad Idem</h1>
+            <p class="subtitle">A gentle understanding for connection, growth, and mutual respect.</p>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="intro-section" id="intro">
+        <p>This is not a contract. It's a shared intention — to keep things healthy, kind, and real between us.</p>
+        <p>I've learned a lot from my past, even the messy parts. Right now, I'm choosing to be my most stable and grounded self — emotionally, mentally, and physically. I see this situationship as something meaningful for my growth, and I want to handle it with maturity, patience, and understanding instead of repeating old patterns.</p>
+        <p>This agreement exists so we can connect without confusion, pressure, or unnecessary drama.</p>
+    </section>
+
+    <!-- Grid of Principles -->
+    <section class="grid-container" id="principles">
+        <!-- Card 1 -->
+        <div class="card">
+            <span class="card-number">01</span>
+            <div class="card-content">
+                <div class="card-icon">
+                    <span class="card-icon-text">TIME</span>
+                </div>
+                <h3 class="card-title">Time & Respect</h3>
+                <p class="card-description">We respect each other's time, energy, and real-life responsibilities.</p>
+                <ul>
+                    <li>No pressure to reply instantly.</li>
+                    <li>No disappearing without communication.</li>
+                    <li>Effort is shown through consistency and honesty.</li>
+                </ul>
+                <p class="card-description" style="margin-top: 1.25rem;">If one of us is busy, we say so instead of leaving things unclear.</p>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+            <span class="card-number">02</span>
+            <div class="card-content">
+                <div class="card-icon">
+                    <span class="card-icon-text">MEET</span>
+                </div>
+                <h3 class="card-title">Meeting Halfway & Taking Turns</h3>
+                <p class="card-description">Connection is not one-sided.</p>
+                <ul>
+                    <li>We take turns initiating conversations.</li>
+                    <li>We take turns listening and being heard.</li>
+                    <li>We try to understand before reacting.</li>
+                </ul>
+                <p class="card-description" style="margin-top: 1.25rem;">No one should feel like they are carrying everything alone.</p>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+            <span class="card-number">03</span>
+            <div class="card-content">
+                <div class="card-icon">
+                    <span class="card-icon-text">STAY</span>
+                </div>
+                <h3 class="card-title">No Expectations, Only Consistency</h3>
+                <p class="card-description">What is given in the beginning should be what remains.</p>
+                <ul>
+                    <li>No sudden shifts in behavior.</li>
+                    <li>No pretending to be someone else.</li>
+                    <li>No pressure to become more than what we both agree to be.</li>
+                </ul>
+                <p class="card-description" style="margin-top: 1.25rem;">We show up as we are, and we stay honest about it.</p>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+            <span class="card-number">04</span>
+            <div class="card-content">
+                <div class="card-icon">
+                    <span class="card-icon-text">LIMIT</span>
+                </div>
+                <h3 class="card-title">Boundaries on Spicy Conversations</h3>
+                <p class="card-description">Playful and flirty conversations are welcome. However:</p>
+                <ul>
+                    <li>No sexting.</li>
+                    <li>No requests for explicit NSFW content.</li>
+                    <li>Respect when one of us says "not today" or "I'm not comfortable."</li>
+                </ul>
+                <p class="card-description" style="margin-top: 1.25rem;">Desire should never override respect.</p>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card">
+            <span class="card-number">05</span>
+            <div class="card-content">
+                <div class="card-icon">
+                    <span class="card-icon-text">TALK</span>
+                </div>
+                <h3 class="card-title">Reflection & Communication</h3>
+                <p class="card-description">If a day is missed, a mood changes, or something feels off — we talk about it.</p>
+                <ul>
+                    <li>No silent treatment.</li>
+                    <li>No guessing games.</li>
+                    <li>No building stories in our heads.</li>
+                </ul>
+                <p class="card-description" style="margin-top: 1.25rem;">A simple message is better than confusion.</p>
+            </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card">
+            <span class="card-number">06</span>
+            <div class="card-content">
+                <div class="card-icon">
+                    <span class="card-icon-text">OWN</span>
+                </div>
+                <h3 class="card-title">Accountability</h3>
+                <p class="card-description">We take responsibility for:</p>
+                <ul>
+                    <li>Our words</li>
+                    <li>Our actions</li>
+                    <li>Our reactions</li>
+                </ul>
+                <p class="card-description" style="margin-top: 1.25rem;">Mistakes happen. What matters is acknowledging them and choosing to do better.</p>
+            </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="card">
+            <span class="card-number">07</span>
+            <div class="card-content">
+                <div class="card-icon">
+                    <span class="card-icon-text">GROW</span>
+                </div>
+                <h3 class="card-title">Growth Over Perfection</h3>
+                <p class="card-description">We don't aim for perfection — we aim for effort and learning. This connection is part of becoming more emotionally aware and stable.</p>
+                <p class="card-description">We choose growth instead of repeating patterns that no longer serve us.</p>
+            </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="card">
+            <span class="card-number">08</span>
+            <div class="card-content">
+                <div class="card-icon">
+                    <span class="card-icon-text">FEEL</span>
+                </div>
+                <h3 class="card-title">Emotional Awareness</h3>
+                <p class="card-description">We try to understand our feelings before acting on them.</p>
+                <ul>
+                    <li>We pause before assuming.</li>
+                    <li>We explain instead of accusing.</li>
+                    <li>We listen instead of defending.</li>
+                </ul>
+                <p class="card-description" style="margin-top: 1.25rem;">Feelings are valid, but respect remains constant.</p>
+            </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="card">
+            <span class="card-number">09</span>
+            <div class="card-content">
+                <div class="card-icon">
+                    <span class="card-icon-text">BEND</span>
+                </div>
+                <h3 class="card-title">Compromise & Flexibility</h3>
+                <p class="card-description">Not every moment will be equal — and that's okay. What matters is that we are willing to:</p>
+                <ul>
+                    <li>Adjust when needed</li>
+                    <li>Meet in the middle</li>
+                    <li>Stay kind during disagreements</li>
+                </ul>
+                <p class="card-description" style="margin-top: 1.25rem;">Connection is built through compromise, not control.</p>
+            </div>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="card">
+            <span class="card-number">10</span>
+            <div class="card-content">
+                <div class="card-icon">
+                    <span class="card-icon-text">SAFE</span>
+                </div>
+                <h3 class="card-title">Safe Space Clause</h3>
+                <p class="card-description">This connection should feel safe, not stressful.</p>
+                <ul>
+                    <li>Safe to speak</li>
+                    <li>Safe to be honest</li>
+                    <li>Safe to say "I need space"</li>
+                    <li>Safe to say "this matters to me"</li>
+                </ul>
+                <p class="card-description" style="margin-top: 1.25rem;">We choose gentleness over harshness.</p>
+            </div>
+        </div>
+
+        <!-- Card 11 -->
+        <div class="card">
+            <span class="card-number">11</span>
+            <div class="card-content">
+                <div class="card-icon">
+                    <span class="card-icon-text">EXIT</span>
+                </div>
+                <h3 class="card-title">Exit With Respect</h3>
+                <p class="card-description">If one of us feels this no longer works:</p>
+                <ul>
+                    <li>We say it honestly</li>
+                    <li>We don't ghost</li>
+                    <li>We don't disappear</li>
+                    <li>We end things with kindness</li>
+                </ul>
+                <p class="card-description" style="margin-top: 1.25rem;">Even endings deserve respect.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Closing Section -->
+    <section class="closing-section" id="closing">
+        <div class="closing-icon">♡</div>
+        <h2>Closing</h2>
+        <p>This agreement is not about control. It's about clarity, peace, and mutual care.</p>
+        <p class="final">If we are here, we are here with intention — to grow, to understand, and to treat each other with respect.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>WITH INTENTION & RESPECT</p>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        navToggle.addEventListener('click', function() {
+            navToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close nav when clicking on a link
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                navToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Close nav when clicking outside
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = navLinks.contains(event.target);
+            const isClickOnToggle = navToggle.contains(event.target);
+            
+            if (!isClickInsideNav && !isClickOnToggle && navLinks.classList.contains('active')) {
+                navToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Background Music Player
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const playIcon = musicToggle.querySelector('.play-icon');
+        const pauseIcon = musicToggle.querySelector('.pause-icon');
+        let isPlaying = false;
+
+        musicToggle.addEventListener('click', function() {
+            if (isPlaying) {
+                bgMusic.pause();
+                playIcon.style.display = 'block';
+                pauseIcon.style.display = 'none';
+                isPlaying = false;
+            } else {
+                bgMusic.play();
+                playIcon.style.display = 'none';
+                pauseIcon.style.display = 'block';
+                isPlaying = true;
+            }
+        });
+
+        // Auto-play music on first user interaction (browsers require user interaction for autoplay)
+        let hasInteracted = false;
+        document.addEventListener('click', function() {
+            if (!hasInteracted) {
+                hasInteracted = true;
+                // Optionally auto-start music on first click
+                // bgMusic.play();
+                // playIcon.style.display = 'none';
+                // pauseIcon.style.display = 'block';
+                // isPlaying = true;
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
